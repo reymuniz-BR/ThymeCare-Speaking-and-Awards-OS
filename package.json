@@ -11,9 +11,10 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:db": "node --test src/integrations/supabase/firestore/builder.test.ts src/lib/seed.test.ts src/lib/drive-cursor.test.ts src/lib/drive-connection.test.ts src/lib/ai-gateway.test.ts src/lib/safe-url.test.ts src/lib/workspace.test.ts",
+    "test:db": "node --test src/integrations/supabase/firestore/builder.test.ts src/lib/seed.test.ts src/lib/drive-cursor.test.ts src/lib/drive-connection.test.ts src/lib/ai-gateway.test.ts src/lib/safe-url.test.ts src/lib/workspace.test.ts src/lib/lovable-import.test.ts",
     "seed": "node scripts/seed.mjs",
-    "gen:schema": "node scripts/gen-schema.mjs"
+    "gen:schema": "node scripts/gen-schema.mjs",
+    "import:lovable": "node scripts/import-lovable.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.27.0",
