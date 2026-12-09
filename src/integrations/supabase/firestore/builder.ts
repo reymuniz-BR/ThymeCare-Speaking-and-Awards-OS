@@ -129,7 +129,7 @@ function idPart(table: TableName, column: string, value: unknown): string {
 }
 
 /** Document ID from a row's natural key; null when a key column is not supplied. */
-function docIdFromRow(table: TableName, row: Json): string | null {
+export function docIdFromRow(table: TableName, row: Json): string | null {
   const key = DOC_KEY[table] as readonly string[] | undefined;
   if (!key) return typeof row["id"] === "string" && row["id"] ? row["id"] : null;
   if (key.some((c) => row[c] === undefined)) return null;
