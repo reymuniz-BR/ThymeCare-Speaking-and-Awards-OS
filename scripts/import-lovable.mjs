@@ -39,8 +39,10 @@ for (const p of tables.profiles ?? []) {
   if (!email) continue;
   try {
     uidByEmail.set(email, (await getAuth().getUserByEmail(email)).uid);
-  } catch {
+  } catch (err) {
     // Has not signed in to Podium yet: keeps the old id (listed in the report).
+    // Anything else (credentials, quota project) must stop the run.
+    if (err?.code !== "auth/user-not-found") throw err;
   }
 }
 
